@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://fxyipslkt6l4"]
+
+[ext_resource type="PackedScene" uid="uid://du4dj1ma2wfxx" path="res://Models/dungeon_assets/building/wall.glb" id="1_d155t"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yjehn"]
+points = PackedVector3Array(2, 4, 0.5, 2, 0, 0.5, 2, 4, -0.5, -2, 4, 0.5, 2, 0, -0.5, -2, 0, 0.5, -2, 4, -0.5, -2, 0, -0.5)
+
+[node name="Wall" type="RigidBody3D" unique_id=1821897259]
+
+[node name="wall2" parent="." unique_id=1305123034 instance=ExtResource("1_d155t")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=140428181]
+shape = SubResource("ConvexPolygonShape3D_yjehn")

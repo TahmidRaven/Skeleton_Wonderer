@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ehqcperixh1c"]
+
+[ext_resource type="PackedScene" uid="uid://wfsufajqhe7k" path="res://Models/dungeon_assets/building/wall_half_endcap.glb" id="1_0a7qy"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_08hg6"]
+points = PackedVector3Array(-2, 0, -0.49999997, 0, 0, -0.49999997, -2, 0, 0.49990216, -2, 4, -0.49999997, 0, 0, 0.49990216, 0, 4, -0.49999997, -2, 4, 0.49990216, 0, 4, 0.49990216)
+
+[node name="wall_half_endcap" type="RigidBody3D" unique_id=369047338]
+
+[node name="wall_half_endcap2" parent="." unique_id=2110618805 instance=ExtResource("1_0a7qy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1589188579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.2)
+shape = SubResource("ConvexPolygonShape3D_08hg6")

@@ -1,0 +1,14 @@
+res://Scenes/main.tscn
+res://addons/proto_controller/proto_controller.tscn
+res://Models/chest_gold/mat_goldChest.tres
+res://Models/chest_gold/Mat_ChestGold.tres
+res://Models/barrel/texture.tres
+res://Scenes/chest.tscn
+res://Models/dungeon_assets/Mat_dungeon.tres
+res://Scenes/wall_arched.tscn
+res://Scenes/wall_corner.tscn
+res://Scenes/wall_cracked.tscn
+res://Scenes/wall_tsplit.tscn
+res://Scenes/wall_shelved.tscn
+res://Scenes/wall_archedwindow.tscn
+res://Scenes/ceiling.tscn

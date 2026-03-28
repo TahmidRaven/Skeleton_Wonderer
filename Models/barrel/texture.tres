@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b5bf61awayr7a"]
+
+[ext_resource type="Texture2D" uid="uid://iho6pt6kbey5" path="res://Models/barrel/barrel_texture.png" id="1_i2dox"]
+
+[resource]
+resource_name = "texture"
+albedo_texture = ExtResource("1_i2dox")
+normal_enabled = true

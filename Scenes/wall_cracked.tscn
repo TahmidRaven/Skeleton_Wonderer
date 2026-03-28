@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dj70t1qqc61vi"]
+
+[ext_resource type="PackedScene" uid="uid://ktteqbqcogy0" path="res://Models/dungeon_assets/building/wall_cracked.glb" id="1_tkxna"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_h0w1e"]
+points = PackedVector3Array(2, 4, 0.49988496, 1.5947533, 0.293657, 0.6245172, 1.6327329, 0.3081441, 0.6186, 1.7963979, 0.412686, 0.5893835, 2, 0, 0.49988496, 2, 4, -0.5000082, -2, 4, 0.49988496, -1.4009397, 0.3723571, 0.6296948, 1.5947533, 0.2685983, 0.61428535, -1.5861394, 0.30931872, 0.61749053, -2, 0, 0.49988496, 2, 0, -0.5000082, 1.6264682, 0.30383712, -0.6142853, 1.585748, 0.30931872, -0.61761373, 1.4005482, 0.3723571, -0.6296948, -2, 4, -0.5000082, -1.6268598, 0.30383712, 0.6141621, -2, 0, -0.5000082, -1.5951449, 0.2685983, -0.61440855, -1.5951449, 0.293657, -0.6246405, -1.6331245, 0.3081441, -0.6187232, -1.7967894, 0.412686, -0.5895068)
+
+[node name="wall_cracked" type="RigidBody3D" unique_id=226236093]
+
+[node name="wall_cracked2" parent="." unique_id=697033593 instance=ExtResource("1_tkxna")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=646066453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -0.1)
+shape = SubResource("ConvexPolygonShape3D_h0w1e")

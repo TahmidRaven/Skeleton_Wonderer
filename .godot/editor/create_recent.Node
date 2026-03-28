@@ -1,0 +1,12 @@
+AnimationPlayer
+CollisionShape3D
+StaticBody3D
+Node
+CSGBox3D
+RigidBody3D
+Camera3D
+CSGCombiner3D
+CSGTorus3D
+CSGCylinder3D
+CSGSphere3D
+MeshInstance3D

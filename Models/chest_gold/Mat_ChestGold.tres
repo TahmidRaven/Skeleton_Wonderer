@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bt07g04m67gup"]
+
+[ext_resource type="Texture2D" uid="uid://qi5wffp40p7n" path="res://Models/dungeon_assets/dungeon_albedo.png" id="1_nwvb8"]
+[ext_resource type="Texture2D" uid="uid://iho6pt6kbey5" path="res://Models/barrel/barrel_texture.png" id="2_320ee"]
+
+[resource]
+albedo_texture = ExtResource("1_nwvb8")
+normal_scale = 1.95
+normal_texture = ExtResource("2_320ee")

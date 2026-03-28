@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bwob1mv3uxeyk"]
+
+[ext_resource type="PackedScene" uid="uid://ow84whh6kg1w" path="res://Models/dungeon_assets/building/wall_doorway.glb" id="1_pr0sj"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p2xdp"]
+points = PackedVector3Array(2, 4, 0.49999997, 2, 0, 0.49999997, 2, 4, -0.49999997, -2, 4, 0.49999997, 2, 0, -0.49999997, -2, 0, 0.49999997, -2, 4, -0.49999997, -2, 0, -0.49999997)
+
+[node name="wall_doorway" type="RigidBody3D" unique_id=2115882133]
+
+[node name="wall_doorway2" parent="." unique_id=1724607514 instance=ExtResource("1_pr0sj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127680347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0.2)
+shape = SubResource("ConvexPolygonShape3D_p2xdp")

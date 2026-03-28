@@ -1,0 +1,2696 @@
+[gd_scene format=4 uid="uid://beehenoj7np1q"]
+
+[ext_resource type="PackedScene" uid="uid://cvd66wndbi4y2" path="res://Models/dungeon_assets/building/floor_stone.glb" id="1_8gbba"]
+[ext_resource type="Texture2D" uid="uid://c6bx0ojtn435m" path="res://Assets/sky_background/autumn_field_puresky_4k.hdr" id="1_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://x0hqxmk065rp" path="res://Scenes/chest.tscn" id="2_bo1nx"]
+[ext_resource type="Material" uid="uid://bpq0jtx76ps22" path="res://Models/dungeon_assets/Mat_dungeon.tres" id="2_kry3j"]
+[ext_resource type="PackedScene" uid="uid://fxyipslkt6l4" path="res://Scenes/wall.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://ddl4q800x13xm" path="res://Scenes/skeleton_mage.tscn" id="5_6bp64"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6bp64"]
+panorama = ExtResource("1_21xkr")
+
+[sub_resource type="Sky" id="Sky_jjgbg"]
+sky_material = SubResource("PanoramaSkyMaterial_6bp64")
+
+[sub_resource type="Environment" id="Environment_bo1nx"]
+background_mode = 2
+sky = SubResource("Sky_jjgbg")
+tonemap_mode = 3
+ssao_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_dqu01"]
+_surfaces = [{
+"aabb": AABB(-2, -0.10000001, -2, 4, 0.15000002, 4),
+"format": 34359742465,
+"index_count": 564,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAMAAAAEAAMABQAAAAIABQAEAAAABQACAEkASQAGAAUABQAGAAQAAgAKAEkASQAKAAYAAgADAAcAAgAHAAoACAADAAQABwADAAkACAAEAAsABgAMAAQACwAEAAwACwAMABEAEQAMABAABgAQAAwAEgALABEAEQAQABIAFQAIAAsAEgAQAEoAEAAGAA4AEAAOAEoAEgBKAEsASwBKAA4AEgATAAsASwATABIAEwAVAAsABgANAA4ABgBMAA0ACgBMAAYATQANAEwATQAOAA0ATQBMAE4ACgBOAEwATgAPAE0ATgAKAA8ATQAPAA4ASwAOABQASwAUABMAFAAOADIADwAyAA4AFAAyADEACgBIAA8ACgBPAEgARwAPAEgARwBIAE8ABwBPAAoARwA3AA8ABwBGAE8ARwBPAFAAUABPAEYAUAA3AEcABwBFAEYAUABGAEUABwBEAEUARQA7AFAAUAA7ADcARQBEADsABwAJAEQARAAJAEIARABCAEMAQABCAAkAQwBCAEAARABDAFEAUQBDAEAARABRADsAUQBAAEEAOwBRAEEAQAA6AEEAOwBBADoAQAAJAD8AQAA/ADoAOQA7ADoAOwA5AFIAOwBSADcAUwBSADkAOQA6AFMAUwBUAFIANwBSAFQAUwA2AFQANwBUADYAUwA6ADYANQA3ADYANwA1ADQANwA0AA8ADwA0ADIAMAAyADQAMAA0ADUAMAAxADIANQA2ADMAMAA1ADMALwAzADYAMAAzAC8AMAAuADEAFAAxAC4AMAAvAC0AMAAtAC4AFAAuAB0ALQAdAC4AVQAUAB0ALwAlAC0ALQAlAB0AFABVAFYAFABWABMAVwBWAFUAVQAdAFcAEwBWABsAVwAbAFYAVwAaABsAEwAbABoAVwAdABoAFwATABoAEwAXABUAWAAVABcAFwAaAFgAWAAZABUAGQAWABUAFQAWAAgAWAAYABkAGAAWABkAWAAaABgAGAAIABYAHAAIABgAGgAeABgAHgAfABgAHAAYAB8AGgBZAB4AHQBZABoAWQAgAB4AHgAgAB8AHQAiAFkAJQAiAB0AWQBaACAAWgAfACAAIgBaAFkAIgAkAFoAJQAkACIAJAAjAFoAWgAjAB8AJAAlACMAIQAcAB8AIwAhAB8AIQAmABwAJwAmACEAKAAcACYAKAAmACcAKAAJABwAKQAnACEAKAAnACkAKQAhAFsAIwBbACEAKgApAFsAKgBbACMAKAApACoAKAA/AAkAPwAoAD4APgAoACoAPwA+AD0APAA9AD4APgAqADwAPwA9ADgAPAA4AD0APwA4ADoAXAA4ADwAOgA4AF0AXABdADgAOgBdADYALABcADwALABdAFwALAA2AF0ALAA8ACoALwA2ACwALwAsACUAXgAsACoALABfACUALABeAF8AJQBfACsAJQArACMAYABfAF4AXgAqAGAAYAArAF8AYAAqACMAYAAjACsA"),
+"lods": [0.5661445, PackedByteArray("AAABAAIAAAADAAEAAgABAAMAAAAEAAMABQAAAAIABQAEAAAAAgAGAAUABQAGAAQAAgADAAcACAADAAQABwADAAkAAgAHAAoAAgAKAAYACAAEAAsABgAMAAQACwAEAAwACgANAAYABgANAA4ADQAKAA8ADQAPAA4ABgAQAAwAEAAGAA4AEQAMABAACwAMABEAEQAQABIAEgALABEAEAAOABIAEgATAAsAEgAOABQAEgAUABMAFQAIAAsAEwAVAAsAFQAWAAgAEwAXABUAGAAIABYAGQAWABUAGQAVABcAGAAWABkAFwAaABkAFwATABoAGQAaABgAEwAbABoAFAAbABMAHAAIABgAGwAdABoAGwAUAB0AGgAeABgAHQAeABoAHgAfABgAHAAYAB8AHgAgAB8AIQAcAB8AIgAgAB4AHQAiAB4AIAAjAB8AIwAhAB8AIgAkACAAJAAjACAAJQAkACIAJAAlACMAJQAiAB0AIQAmABwAJwAmACEAKAAcACYAKAAmACcAKQAnACEAKAAnACkAKgApACEAKgAhACMAKAApACoAKAAJABwAJQArACMAKwAqACMALAArACUAKwAsACoALQAlAB0ALQAdAC4AFAAuAB0ALwAlAC0ALwAsACUAMAAtAC4AMAAvAC0AFAAxAC4AMAAuADEAFAAyADEAMAAxADIAFAAOADIAMAAzAC8ADwAyAA4AMAAyADQADwA0ADIAMAA0ADUAMAA1ADMALwAzADYANQA2ADMALwA2ACwANwA1ADQANwA0AA8ANQA3ADYALAA2ADgANwA5ADYAOQA6ADYAOgA4ADYAOwA5ADcAOQA7ADoALAA4ADwALAA8ACoAPAA4AD0APgAqADwAPAA9AD4APgAoACoAPwA9ADgAPwA+AD0APwAoAD4APwA4ADoAKAA/AAkAQAA/ADoAQAAJAD8AQAA6AEEAOwBBADoAQABCAAkAQwBAAEEAQwBCAEAAOwBDAEEARAAJAEIARABCAEMARABDADsABwAJAEQARQBEADsABwBEAEUARQA7ADcABwBFAEYABwBGAAoARQA3AEcARwBGAEUARwA3AA8ACgBGAEgARwBIAEYACgBIAA8ARwAPAEgA")],
+"name": "DungeonMat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 97,
+"vertex_data": PackedByteArray("ZmaGv87MTD0AAABAAAAAwM7MTD0AAABAAAAAwM7MTD1mZoY/AAAAwM7MzL0AAABAAACAvw3XozwAAABAZmaGv87MTD1oZdU/AACAvw3Xozxyg9I/AAAAwA3XozwAAIA/AAAAQM7MzL0AAABAAAAAwM7MzL0AAADAcoPSvw3XozwAAIA/AACAPw3XozwAAABAMzNzv87MTD0AAABAJDnZvs7MTD0AAIA/OvK1vg3XozwAAIA/AACAvw3Xozw48rU+MzNzv87MTD1oZdU/NDNzP87MTD0AAABANDNzP87MTD1oZdU/AACAPw3Xozxyg9I/OPK1Pg3XozwAAIA/ZmaGP87MTD0AAABAAAAAQM7MTD0AAABAZmaGP87MTD1oZdU/AAAAQA3XozwAAIA/AAAAQM7MTD1mZoY/coPSPw3XozwAAIA/uLHJP87MTD0AAIA/AAAAQM7MzL0AAADAAACAPw3Xozw48rU+AAAAQM7MTD0zM3M/AAAAQA3XozwAAIC/AAAAQM7MTD00M3O/AAAAQM7MTD1mZoa/ZmaGP87MTD1eaqo+coPSPw3XozwAAIC/ZmaGP87MTD1gaqq+AACAPw3Xozw48rW+AAAAQM7MTD0AAADAZmaGP87MTD0AAADAAACAPw3XozwAAADAZmaGP87MTD1oZdW/AACAPw3Xozxyg9K/uLHJP87MTD0AAIC/OPK1Pg3XozwAAIC/NDNzP87MTD1gaqq+NDNzP87MTD1eaqo+YGqqPs7MTD00M3O/AAAAAM/MTD0AAACAYGqqPs7MTD0zM3M/Xmqqvs7MTD0zM3M/Xmqqvs7MTD00M3O/MzNzv87MTD1eaqo+MzNzv87MTD1gaqq+OvK1vg3XozwAAIC/AACAvw3Xozw48rW+MzNzv87MTD1oZdW/t7HJv87MTD0AAIC/AACAvw3Xozxyg9K/coPSvw3XozwAAIC/NDNzP87MTD1oZdW/MzNzv87MTD0AAADANDNzP87MTD0AAADAAACAvw3XozwAAADAZmaGv87MTD0AAADAZmaGv87MTD1oZdW/AAAAwM7MTD0AAADAAAAAwM7MTD1mZoa/AAAAwA3XozwAAIC/AAAAwM7MTD00M3O/AAAAwM7MTD0zM3M/ZmaGv87MTD1gaqq+ZmaGv87MTD1eaqo+aGXVv87MTD1mZoY/Xmqqvs7MTD1mZoY/YGqqPs7MTD1mZoY/AACAv87MTD23sck/AACAv87MTD0kOdk+t7HJv87MTD0AAIA/aGXVv87MTD0zM3M/aGXVv87MTD00M3O/aGXVv87MTD1mZoa/AACAv87MTD0kOdm+AACAv87MTD24scm/JDnZvs7MTD0AAIC/JDnZPs7MTD0AAIA/AACAP87MTD23sck/AACAP87MTD0kOdk+aGXVP87MTD1mZoY/aGXVP87MTD0zM3M/aGXVP87MTD00M3O/aGXVP87MTD1mZoa/YGqqPs7MTD1mZoa/Xmqqvs7MTD1mZoa/JDnZPs7MTD0AAIC/AACAP87MTD0kOdm+AACAP87MTD24scm/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vuvna"]
+resource_name = "floor_stone_floor_tile_large"
+_surfaces = [{
+"aabb": AABB(-2, -0.10000001, -2, 4, 0.15000002, 4),
+"attribute_data": PackedByteArray("uu0sPyiSBD7PESI/KJIEPs8RIj8okgQ+uu0sPyiSBD7BFDQ/KJIUPgCALT9M8SU+Sd40P0zxJT64ISY/TPElPgCALT9M8SU+AIAtP0zxBT4rIDU/UCTJPUneND9M8QU+RhIuP1AkyT24ISY/TPEFPtXfJT9QJMk9uu0sP1AkyT0AgC0/TPEFPkYSLj8okiQ+Sd40P0zxRT667Sw/KJIkPgCALT9M8UU+uCEmP0zxRT4AgC0/TPFFPrghJj9M8QU+uu0sP1AkyT0AgC0/TPEFPs8RIj+4QRU+zxEiP7hBFT7PESI/uEEVPgCALT9M8UU+uu0sPyiSJD64ISY/TPFFPs8RIj+4QRU+AIAtP0zxFT5GEi4/UCTpPQCALT9M8RU+RhIuP1Ak6T267Sw/KJIUPgCALT9M8TU+uu0sPyiSFD4AgC0/TPE1PgCALT9M8RU+RhIuP1Ak6T0AgC0/TPEVPkYSLj9QJOk9uu0sPyiSFD4AgC0/uEEVPrrtLD+4QRU+AIAtP0zxNT4AgC0/TPEVPkYSLj+4QRU+AIAtP7hBFT5GEi4/UCTpPc8RIj+4QSU+zxEiP7hBJT7PESI/uEElPs8RIj+4QSU+zxEiP7hBJT7PESI/uEElPs8RIj+4QSU+zxEiP7hBJT7PESI/uEElPs8RIj+4QSU+uu0sP7hBJT7PESI/uEElPs8RIj+4QSU+AIAtP7hBJT4x7jg/uEElPgCALT+4QSU+RhIuP7hBJT667Sw/uEElPkYSLj+4QSU+Me44P7hBJT667Sw/KJIEPs8RIj8okgQ+zxEiPyiSBD667Sw/KJIEPkYSLj8okgQ+Me44PyiSBD4x7jg/KJIEPkYSLj8okgQ+Me44P7hBJT4x7jg/uEElPjHuOD+4QSU+Me44P7hBJT4x7jg/uEElPjHuOD+4QSU+Me44P7hBJT4x7jg/uEElPjHuOD+4QSU+Me44P7hBJT7PESI/KJIEPs8RIj8okgQ+uu0sPyiSBD667Sw/KJIEPj/rJj8okhQ+AIAtP0zxJT5J3jQ/TPElPrghJj9M8SU+AIAtP0zxJT4AgC0/TPEFPkYSLj9QJMk9Sd40P0zxBT64ISY/TPEFPrrtLD9QJMk9AIAtP0zxBT5GEi4/KJIkPkneND9M8UU+KyA1PyiSJD4AgC0/TPFFPtXfJT8okiQ+uCEmP0zxRT4AgC0/TPFFPrrtLD8okiQ+uCEmP0zxBT667Sw/UCTJPQCALT9M8QU+zxEiP7hBFT7PESI/uEEVPs8RIj+4QRU+AIAtP0zxRT667Sw/KJIkPrghJj9M8UU+zxEiP7hBFT667Sw/uEEVPgCALT9M8TU+uu0sPyiSFD4AgC0/uEEVPgCALT+4QRU+RhIuP1Ak6T0AgC0/TPEVPkYSLj+4QRU+uu0sPyiSBD5GEi4/KJIEPrrtLD8okgQ+RhIuPyiSBD667Sw/uEElPs8RIj+4QSU+AIAtP7hBJT7PESI/uEElPrrtLD+4QSU+RhIuP7hBJT4AgC0/uEElPjHuOD+4QSU+Me44P7hBJT5GEi4/uEElPsEUND8okhQ+AIAtP0zxJT5J3jQ/TPElPrghJj9M8SU+AIAtP0zxJT4AgC0/TPEFPjHuOD+4QRU+Sd40P0zxBT4x7jg/uEEVPkYSLj9QJMk9RhIuPyiSJD5J3jQ/TPFFPjHuOD+4QRU+Me44P7hBFT4AgC0/TPFFPrrtLD+4QRU+AIAtP0zxNT667Sw/KJIUPgCALT+4QRU+AIAtP7hBFT5GEi4/UCTpPQCALT9M8RU+RhIuP7hBFT5GEi4/KJIEPjHuOD8okgQ+Me44PyiSBD5GEi4/KJIEPrrtLD8okgQ+RhIuPyiSBD667Sw/KJIEPkYSLj8okgQ+Me44PyiSBD4x7jg/KJIEPkYSLj8okgQ+RhIuPyiSBD7BFDQ/KJIUPgCALT9M8SU+Sd40P0zxJT64ISY/TPElPgCALT9M8SU+AIAtP0zxBT4x7jg/uEEVPkneND9M8QU+Me44P7hBFT5GEi4/UCTJPUYSLj8okiQ+Sd40P0zxRT4x7jg/uEEVPjHuOD+4QRU+AIAtP0zxRT667Sw/KJIUPgCALT+4QRU+uu0sP7hBFT4AgC0/TPE1PgCALT9M8RU+RhIuP7hBFT4AgC0/uEEVPkYSLj9QJOk9uu0sPyiSFD4AgC0/TPE1PrrtLD8okhQ+AIAtP0zxNT7wgS4/KJIEPisgNT8okgQ+RhIuPyiSBD5GEi4/KJIEPv1iMj8skgQ+1d8lPyiSBD4rIDU/KJIEPgGdKD8okgQ+uu0sPyiSBD4CnSg/LJIEPtXfJT8okgQ+D34sPyiSBD667Sw/KJIEPtXfJT8okgQ+AIAtPyiSBD4AgC0/KJIEPj/rJj8okgQ+wRQ0PyiSBD4AgC0/KJIUPgCALT8okhQ+P+smPyiSFD4rIDU/KJIkPtXfJT8okiQ+1d8lP1AkyT3V3yU/KJIkPtXfJT8okgQ+1d8lPyiSBD4rIDU/KJIEPisgNT8okgQ+1d8lPyiSBD4AgC0/KJIEPgCALT8okgQ+P+smPyiSBD7BFDQ/KJIEPgCALT8okhQ+wRQ0PyiSFD4AgC0/KJIUPisgNT9QJMk91d8lP1AkyT3V3yU/UCTJPdXfJT8okiQ+1d8lPyiSBD4rIDU/KJIEPgCALT8okgQ+AIAtPyiSBD4/6yY/KJIEPsEUND8okgQ+AIAtPyiSFD4AgC0/KJIUPj/rJj8okhQ+KyA1P1AkyT0rIDU/KJIkPisgNT8okgQ+KyA1PyiSBD7V3yU/KJIEPisgNT8okgQ+AIAtPyiSBD4AgC0/KJIEPj/rJj8okgQ+wRQ0PyiSBD4AgC0/KJIUPgCALT8okhQ+P+smPyiSFD4rIDU/UCTJPSsgNT8okiQ+/mIyPyiSBD4Pfiw/LJIEPg=="),
+"format": 34359742487,
+"index_count": 564,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIAAwACAN0A3gDfAOAA3gDhAN8A4gAGAAQACAAEAAYA4gAFAAYACADjAAQA5AAFAOIABwDjAAgA5AAHAAUABwDkAOMACQAKAAsACQAMAAoADQALAAoADQAKAA4ADQAOAA8ADQAPABAAEQASAOUAEQAUABIA5gDlABIA5gASABUA5gAVABYA5gAWABMAFwAYABkAFwDnABgAGwDnABcAGwAaAOcA6AAdAB4A6AAfAB0AHAAfAOgAHAAgAB8AIQAiACMAIQAkACIAJQAmACcAJQAoACYAKQAqACsAKQAsACoALQAuAC8ALQAwAC4AMQAyADMAMQA0ADIANQA2ADcANQA4ADYANwA2ADkANwA5ADoAOgA5ADsAOgA7ADwANwA6AD0ANwA9AD4APwBAAEEAPwBCAEAAQwBAAEIAQwBCAEQARABCAEUARABFAEYARwBDAEQARwBIAEMASQDpAOoASQBMAOkA6gDpAEoA6gBKAEsATQDrAOwATQBQAOsA7ADrAE4A7ABOAE8AUQBSAFMAUQBUAFIAVQBTAFIAVgBVAFIAVgBXAFUAVQBYAFMAUwBYAFkAUwBZAFoAWwBcAF0A7QBbAF0A7QBdAF4A7gDvAPAA7gDxAO8A8gBhAPMAYwDzAGEA8gBgAGEAYwD0APMAXwBgAPIAYgD0AGMAXwBiAGAAYgBfAPQAZAD1AGYAZABlAPUAZwBmAPUAZwD1APYAZwD2AGgAZwBoAGkAagBrAGwAagBtAGsAbgBsAGsAbgBrAG8AbgBvAHAAbgBwAHEAcgBzAHQAcgD3AHMAdgD3AHIAdgB1APcA+AB4AHkA+AB6AHgAdwB6APgAdwB7AHoAfAB9AH4AfAB/AH0AgACBAIIAgACDAIEAhACFAIYAhACHAIUA+QCHAIQA+QD6AIcAiACJAIoAiACLAIkAigCMAI0AigCOAIwAjgCKAIkAjgCJAI8AjgCPAJAAjgCQAJEA+wD8AP0A+wD+APwA/wCUAJIAlgCSAJQA/wCTAJQAlgAAAZIAAQGTAP8AlQAAAZYAAQGVAJMAlQABAQABlwACAZkAlwCbAAIBmQACAZgAmQCYAJoAnACdAAMBnACgAJ0AAwGdAJ8AAwGfAJ4AoQCiAKMAoQCkAKIApQCmAKcApQCoAKYAqQCqAKsArACpAKsArACrAAQBrwAFAQYBrwCuAAUBrQCuAK8ArQCwAK4AsQCyALMABwGxALMABwGzALQACAEJAQoBCAELAQkBDAG3ALUAuQC1ALcADAG2ALcAuQANAbUADgG2AAwBuAANAbkADgG4ALYAuAAOAQ0BugAPAbwAugC+AA8BvAAPAbsAvAC7AL0AvwDAABABvwDDAMAAEAHAAMIAEAHCAMEAxADFAMYAxADHAMUAyADJAMoAyADLAMkAzADNAM4AzADPAM0A0ADRANIA0ADSANMA1ADVANEA1wDYANUAEQHTANYAEgHcANgA2wDaANwA2QDWANoA"),
+"lods": [0.5661445, PackedByteArray("AAABAAIAAwAAAAIABAAFAAYABAAHAAUACAAEAAYABwAEAAgACQAKAAsACQAMAAoADQALAAoADQAKAA4ADQAOAA8ADQAPABAAEQASABMAEQAUABIAEwASABUAEwAVABYAFwAYABkAFwAaABgAGwAaABcAHAAdAB4AHAAfAB0AHAAgAB8AIQAiACMAIQAkACIAJQAmACcAJQAoACYAKQAqACsAKQAsACoALQAuAC8ALQAwAC4AMQAyADMAMQA0ADIANQA2ADcANQA4ADYANwA2ADkANwA5ADoAOgA5ADsAOgA7ADwANwA6AD0ANwA9AD4APwBAAEEAPwBCAEAAQwBAAEIAQwBCAEQARABCAEUARABFAEYARwBDAEQARwBIAEMASQBKAEsASQBMAEoATQBOAE8ATQBQAE4AUQBSAFMAUQBUAFIAVQBTAFIAVgBVAFIAVgBXAFUAVQBYAFMAUwBYAFkAUwBZAFoAWwBcAF0AWwBdAF4AXwBgAGEAXwBiAGAAYwBfAGEAYgBfAGMAZABlAGYAZwBmAGUAZwBlAGgAZwBoAGkAagBrAGwAagBtAGsAbgBsAGsAbgBrAG8AbgBvAHAAbgBwAHEAcgBzAHQAcgB1AHMAdgB1AHIAdwB4AHkAdwB6AHgAdwB7AHoAfAB9AH4AfAB/AH0AgACBAIIAgACDAIEAhACFAIYAhACHAIUAiACJAIoAiACLAIkAigCMAI0AigCOAIwAjgCKAIkAjgCJAI8AjgCPAJAAjgCQAJEAkgCTAJQAkgCVAJMAlgCSAJQAlQCSAJYAlwCYAJkAmQCYAJoAlwCbAJgAnACdAJ4AngCdAJ8AnACgAJ0AoQCiAKMAoQCkAKIApQCmAKcApQCoAKYAqQCqAKsArACpAKsArQCuAK8ArQCwAK4AsQCyALMAsQCzALQAtQC2ALcAtQC4ALYAuQC1ALcAuAC1ALkAugC7ALwAvAC7AL0AugC+ALsAvwDAAMEAwQDAAMIAvwDDAMAAxADFAMYAxADHAMUAyADJAMoAyADLAMkAzADNAM4AzADPAM0A0ADRANIA0ADSANMA1ADVANEA1ADTANYA1wDYANUA2QDWANoA2wDcANgA2wDaANwA")],
+"material": ExtResource("2_kry3j"),
+"name": "DungeonMat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 275,
+"vertex_data": PackedByteArray("ZmaGv87MTD0AAABAAAAAwM7MTD0AAABAAAAAwM7MTD1mZoY/ZmaGv87MTD1oZdU/JDnZvs7MTD0AAIA/AACAvw3Xozw48rU+OvK1vg3XozwAAIA/coPSvw3XozwAAIA/AACAvw3Xozxyg9I/AACAvw3Xozw48rU+Xmqqvs7MTD0zM3M/OvK1vg3XozwAAIA/MzNzv87MTD1eaqo+OPK1Pg3XozwAAIA/YGqqPs7MTD0zM3M/NDNzP87MTD1eaqo+AACAPw3Xozw48rU+MzNzv87MTD1oZdU/OvK1vg3XozwAAIA/NDNzP87MTD1oZdU/AACAvw3Xozxyg9I/OPK1Pg3XozwAAIA/AACAPw3Xozxyg9I/coPSvw3XozwAAIA/ZmaGv87MTD1eaqo+AACAvw3Xozw48rU+AAAAwM7MTD0zM3M/AAAAwA3XozwAAIA/AAAAwM7MTD1mZoY/AACAvw3Xozxyg9I/ZmaGv87MTD1oZdU/coPSvw3XozwAAIA/AAAAwA3XozwAAIA/AACAvw3Xozw48rW+MzNzv87MTD1eaqo+AACAvw3Xozw48rU+MzNzv87MTD1gaqq+NDNzP87MTD1gaqq+AACAPw3Xozw48rU+NDNzP87MTD1eaqo+AACAPw3Xozw48rW+AACAPw3Xozw48rW+ZmaGP87MTD1eaqo+AACAPw3Xozw48rU+ZmaGP87MTD1gaqq+ZmaGv87MTD1oZdU/AACAvw3XozwAAABAZmaGv87MTD0AAABAAACAvw3Xozxyg9I/AACAvw3Xozxyg9I/MzNzv87MTD0AAABAAACAvw3XozwAAABAMzNzv87MTD1oZdU/AAAAwM7MTD1mZoY/AAAAwM7MzL0AAABAAAAAwA3XozwAAIA/AAAAwM7MTD0AAABAAAAAwM7MzL0AAADAAAAAwA3XozwAAIC/AAAAwM7MTD0AAADAAAAAwM7MTD1mZoa/AAAAwM7MTD00M3O/AAAAwM7MTD0zM3M/ZmaGv87MTD0AAABAAAAAwM7MzL0AAABAAAAAwM7MTD0AAABAAACAvw3XozwAAABAAAAAQM7MzL0AAABAAACAPw3XozwAAABAMzNzv87MTD0AAABANDNzP87MTD0AAABAZmaGP87MTD0AAABAAAAAQM7MTD0AAABAZmaGv87MTD1gaqq+AAAAwM7MTD0zM3M/AAAAwM7MTD00M3O/ZmaGv87MTD1eaqo+ZmaGP87MTD1eaqo+AAAAQM7MTD00M3O/AAAAQM7MTD0zM3M/ZmaGP87MTD1gaqq+AAAAQM7MTD0zM3M/AAAAQA3XozwAAIC/AAAAQA3XozwAAIA/AAAAQM7MTD00M3O/AAAAQM7MzL0AAADAAAAAQM7MTD1mZoa/AAAAQM7MTD0AAADAAAAAQM7MzL0AAABAAAAAQM7MTD0AAABAAAAAQM7MTD1mZoY/AAAAwM7MTD1mZoa/AAAAwM7MTD0AAADAZmaGv87MTD0AAADAZmaGv87MTD1oZdW/t7HJv87MTD0AAIC/AACAvw3Xozxyg9K/OvK1vg3XozwAAIC/coPSvw3XozwAAIC/AACAvw3Xozw48rW+AACAvw3Xozxyg9K/MzNzv87MTD1oZdW/OvK1vg3XozwAAIC/OPK1Pg3XozwAAIC/NDNzP87MTD1oZdW/AACAPw3Xozxyg9K/MzNzv87MTD1gaqq+OvK1vg3XozwAAIC/Xmqqvs7MTD00M3O/AACAvw3Xozw48rW+YGqqPs7MTD00M3O/OPK1Pg3XozwAAIC/AACAPw3Xozw48rW+NDNzP87MTD1gaqq+coPSvw3XozwAAIC/ZmaGv87MTD1oZdW/AACAvw3Xozxyg9K/AAAAwM7MTD1mZoa/AAAAwA3XozwAAIC/AAAAwM7MTD00M3O/AACAvw3Xozw48rW+ZmaGv87MTD1gaqq+coPSvw3XozwAAIC/AAAAwA3XozwAAIC/ZmaGv87MTD0AAADAAACAvw3Xozxyg9K/ZmaGv87MTD1oZdW/AACAvw3XozwAAADAAACAvw3XozwAAADAMzNzv87MTD1oZdW/AACAvw3Xozxyg9K/MzNzv87MTD0AAADANDNzP87MTD1oZdW/MzNzv87MTD0AAADANDNzP87MTD0AAADAMzNzv87MTD1oZdW/ZmaGv87MTD0AAADAAAAAwM7MzL0AAADAAACAvw3XozwAAADAAAAAwM7MTD0AAADANDNzP87MTD0AAADAMzNzv87MTD0AAADAAACAPw3XozwAAADAAAAAQM7MzL0AAADAAAAAQM7MTD0AAADAZmaGP87MTD0AAADAuLHJP87MTD0AAIC/AACAPw3Xozxyg9K/coPSPw3XozwAAIC/OPK1Pg3XozwAAIC/AACAPw3Xozw48rW+AACAPw3Xozxyg9K/AAAAQM7MTD1mZoa/coPSPw3XozwAAIC/AAAAQA3XozwAAIC/ZmaGP87MTD1oZdW/ZmaGP87MTD1gaqq+coPSPw3XozwAAIC/AAAAQM7MTD00M3O/AAAAQA3XozwAAIC/AACAPw3Xozw48rW+NDNzP87MTD0AAADAAACAPw3Xozxyg9K/NDNzP87MTD1oZdW/AACAPw3XozwAAADAAACAPw3XozwAAADAZmaGP87MTD1oZdW/AACAPw3Xozxyg9K/ZmaGP87MTD0AAADAZmaGP87MTD0AAADAAAAAQM7MTD0AAADAAAAAQM7MTD1mZoa/ZmaGP87MTD1oZdW/NDNzP87MTD0AAABAMzNzv87MTD1oZdU/NDNzP87MTD1oZdU/MzNzv87MTD0AAABAAAAAQM7MTD1mZoY/AAAAQM7MTD0AAABAZmaGP87MTD0AAABAZmaGP87MTD1oZdU/uLHJP87MTD0AAIA/AACAPw3Xozw48rU+coPSPw3XozwAAIA/OPK1Pg3XozwAAIA/AACAPw3Xozxyg9I/AACAPw3Xozw48rU+AAAAQM7MTD0zM3M/coPSPw3XozwAAIA/AAAAQA3XozwAAIA/ZmaGP87MTD1eaqo+ZmaGP87MTD1oZdU/coPSPw3XozwAAIA/AAAAQM7MTD1mZoY/AAAAQA3XozwAAIA/AACAPw3Xozxyg9I/NDNzP87MTD1oZdU/AACAPw3XozwAAABANDNzP87MTD0AAABAAACAPw3Xozxyg9I/AACAPw3Xozxyg9I/ZmaGP87MTD0AAABAAACAPw3XozwAAABAZmaGP87MTD1oZdU/ZmaGv87MTD1gaqq+AACAvw3Xozw48rU+ZmaGv87MTD1eaqo+AACAvw3Xozw48rW+AAAAAM/MTD0AAACAXmqqvs7MTD0zM3M/MzNzv87MTD1eaqo+MzNzv87MTD1gaqq+AAAAAM/MTD0AAACAYGqqPs7MTD0zM3M/Xmqqvs7MTD00M3O/AAAAAM/MTD0AAACANDNzP87MTD1eaqo+AAAAAM/MTD0AAACAYGqqPs7MTD00M3O/AAAAAM/MTD0AAACANDNzP87MTD1gaqq+aGXVv87MTD1mZoY/AACAv87MTD0kOdk+AACAv87MTD23sck/t7HJv87MTD0AAIA/JDnZvs7MTD0AAIA/AACAv87MTD0kOdk+AACAv87MTD23sck/t7HJv87MTD0AAIA/Xmqqvs7MTD1mZoY/YGqqPs7MTD1mZoY/aGXVv87MTD0zM3M/aGXVv87MTD1mZoY/aGXVv87MTD0zM3M/aGXVv87MTD00M3O/aGXVP87MTD00M3O/aGXVP87MTD0zM3M/aGXVv87MTD1mZoa/AACAv87MTD24scm/AACAv87MTD0kOdm+t7HJv87MTD0AAIC/JDnZvs7MTD0AAIC/AACAv87MTD24scm/JDnZvs7MTD0AAIC/AACAv87MTD0kOdm+Xmqqvs7MTD1mZoa/YGqqPs7MTD1mZoa/aGXVv87MTD1mZoa/aGXVv87MTD00M3O/YGqqPs7MTD1mZoa/Xmqqvs7MTD1mZoa/AACAP87MTD24scm/AACAP87MTD0kOdm+JDnZPs7MTD0AAIC/uLHJP87MTD0AAIC/AACAP87MTD24scm/AACAP87MTD0kOdm+JDnZPs7MTD0AAIC/aGXVP87MTD1mZoa/aGXVP87MTD00M3O/aGXVP87MTD1mZoa/Xmqqvs7MTD1mZoY/YGqqPs7MTD1mZoY/aGXVP87MTD1mZoY/AACAP87MTD0kOdk+AACAP87MTD23sck/JDnZPs7MTD0AAIA/uLHJP87MTD0AAIA/AACAP87MTD0kOdk+AACAP87MTD23sck/JDnZPs7MTD0AAIA/aGXVP87MTD0zM3M/aGXVP87MTD1mZoY/AAAAAM/MTD0AAACAAAAAAM/MTD0AAACA/3///////7//f///////v/9///////+//3///////7/SpivZxOphmNKm///+//8/0qYr2cTqYZgsWSvZwrCcyv9/K9n///+/YFqQyou0q8azcL7KuBCbTDFwkco9EfdMC1q8yi605cbNj5HKpfLx4EuPvsow8v3g86W8yjLyFpqepZDKp/JFmr1KCtoy8hcakUox8PAZYLdBtQraLrTmRpBKX9qn8kUabbUx8Bq+UzlutV/ai7SrRs2Pkcp3/pit86W8yjLyFpqepZDKp/JFmv9//8////8//3//z1H0zr3/r///6vKLPW61X9qLtKtGQbUK2i605kZttTHwwNN6Pv+v//////+/kUpf2v///78KWr7K////P19akcr///8/vkoK2v///79AtQra////v5+lkcr///8/9KW+yv///z9ttV/a////v5FKX9r///+/Clq+yv///z9fWpHK////P75KCtr///+/QLUK2kKXATz/r//POY+RRP+v/8//z/+nbbVf2maXuTuRSl/aJ4buy/9P/893jlbE/0//z//P/ye+SgraYYasywAA/3////+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////78AAP9/////vwAA/3////+//3//f////z//f/9/////P/9//3////8//3//f////z//f/9/////P/9//3////8//3//f////z//f/9/////P/9//3////8//3//f////z//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/////f////7////9/////v////3////+/////f////7////9/////v////3////+/////f////7////9/////v////3////+/////f////7//f///////v/9///////+//3///////7//f///////vyxZK9nCsJzK0qb///7//z/SpivZxOphmCxZK9nCsJzK/38r2f///79gWpDKi7SrxgtavMoutOXGMXCRyj0R90zNj5HKpfLx4POlvMoy8haanqWQyqfyRZq9SgraMvIXGpFKMfDwGWC3vkqz8DYZoreQSl/ap/JFGkC1s/C4EJrMbbUx8D0R98xutV/ai7SrRkG1CtoutOZGzY+Rynf+mK3zpbzKMvIWmp6lkMqn8kWa/3//z////z//f//PUfTOvf+v///q8os9brVf2ou0q0ZBtQraLrTmRm21MfDA03o+/6///////7//r//P/8//p5+lkcoO1Kiq9KW+ytV3dUj/r//P/8//p/9P/8//z/8nClq+yh/V+SlfWpHKAIl3t/9P/8//z/8n/3///////7//f///////v/9///////+//3///////7//////////v/////////+//////////7//////////v/////////+//////////7//////////v/////////+//////////7//////////v9KmK9nE6mGY0qb///7//z/SpivZxOphmCxZK9nCsJzK/38r2f7//79gWpDKi7Srxv9//89i9HvPMXCRynrcscH/f//P////PwtavMoutOXGvUoK2jLyFxqRSjHwU/rhWP+v//////+//6///z3zAVGQSl/ap/JFGv+v/8//z/+nn6WRyg7UqKr0pb7K1Xd1SP+v/8//z/+n/0//z//P/ycKWr7KH9X5KV9akcoAiXe3/0//z//P/yf/f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7/SpivZxOphmNKm///+//8/0qYr2cTqYZgsWSvZwrCcyv9/K9n+//+/YFqQyou0q8b/f//PYvR7zzFwkcp63LHB/3//z////z8LWrzKLrTlxr1KCtoy8hcakUox8FP64Vj/r///////v/+v//898wFRkEpf2qfyRRpAtQraQpcBPP+v/885j5FE/6//z//P/6dttV/aZpe5O5FKX9onhu7L/0//z3eOVsT/T//P/8//J75KCtphhqzLQLUK2v///7+fpZHK////P/Slvsr///8/bbVf2v///7//f///////v/9///8AAP+//3///////7//f///////v/9///8AAP+//3///wAA/7//f///AAD/P/9///////+//3///////7//f///AAD/P/9///8AAP8//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7/Spv//////P/9/K9n+//+/LFkr2cKwnMq+SrPwNhmit0C1s/ADvhg5S4++yk7/2q1AtbPwvtbwPv9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v9Km//////8/0qYr2cTqYZj/fyvZ/v//v7Nwvsq4EJtMS4++yjDy/eBLj77KTv/arUC1s/C+1vA+/3///////7//f///////v/9///////+//3///////7//f///////v/9///////+/0qb///7//z//fyvZ/v//vyxZK9nCsJzKs3C+yvTescK+SrPwr/kPWf9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7/Spv//////P/9/K9n+//+/LFkr2cKwnMqzcL7K9N6xwr5Ks/Cv+Q9Z/3///////7//f///////vw==")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_dqu01")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kry3j"]
+size = Vector3(300, 1, 300)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+transparency = 1
+albedo_color = Color(1, 0.37254903, 1, 0.38431373)
+
+[node name="Main" type="Node3D" unique_id=162618996]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=415534948]
+environment = SubResource("Environment_bo1nx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=736236552]
+transform = Transform3D(-0.8989982, 0.151763, 0.41081664, 0.40101862, 0.6622904, 0.63289475, -0.17602983, 0.73371613, -0.6562577, 2.5, 65.7, -57.7)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=735461024]
+
+[node name="floor_stone4" parent="Floor" unique_id=801594656 instance=ExtResource("1_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 0.002, 0, 0, 0, 1, 0.044834137, 0.16655403, 0.022356033)
+
+[node name="floor_tile_large" parent="Floor/floor_stone4" index="0" unique_id=1393759322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 0)
+
+[node name="floor_tile_large10" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=877747095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large11" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=726512999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large12" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1795644475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large13" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=838798983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large14" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1150367952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large15" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1472113554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large16" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1411007387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large17" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1091068365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large18" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=656211757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large19" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1038446709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large20" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1296949366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large21" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1194902351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large2" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1279240683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large3" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1732983873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large4" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1277359665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large5" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=733238018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large6" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1210354958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large7" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=334519854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large8" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=21842588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large9" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1027720342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 0)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large22" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=816305320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large23" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2048718282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large24" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1609027972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large25" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=62589016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large26" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1135487607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large27" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1119948301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large28" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1694238381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large29" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=990113107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large30" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=502069792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large31" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2119175826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large32" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1700981112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large33" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=921214219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large34" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1823710660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large35" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1638923154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large36" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1478902886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large37" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=982696392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large38" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1921538460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large39" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1553482394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large40" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=355881224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large41" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1052687262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large42" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=598859841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 4)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large43" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2043570949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large44" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1919385461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large45" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1286007586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large46" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=668220627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large47" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=849026759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large48" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=712060676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large49" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1305872033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large50" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1907207840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large51" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1551366134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large52" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=544199138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large53" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1467748051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large54" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=961013336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large55" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=92145999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large56" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=496931891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large57" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=240881095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large58" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1908288487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large59" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=50490379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large60" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1862778258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large61" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=627541182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large62" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1833008447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large63" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=73047962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 8)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large64" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=254626326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large65" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=792485176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large66" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1001112039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large67" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=789915578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large68" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1742893953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large69" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=261899238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large70" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=937006293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large71" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1244713416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large72" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1450074183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large73" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=261575116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large74" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1167719276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large75" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=650109756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large76" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1507853344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large77" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1972684362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large78" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=631653918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large79" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1214180851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large80" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=304974951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large81" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=358310042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large82" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1544632308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large83" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1692067798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large84" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=357860039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 12)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large85" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=188954945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large86" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2017853775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large87" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=538422989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large88" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=156302073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large89" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1243031385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large90" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1165214376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large91" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1261601160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large92" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=266466824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large93" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=557165650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large94" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=406659215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large95" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=86860213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large96" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2000556310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large97" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=982503422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large98" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=591939939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large99" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2000115075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large100" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2075059542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large101" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1620124667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large102" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1435995487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large103" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=262675339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large104" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1172695883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large105" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=81519267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 16)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large106" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=164137354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large107" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1014294663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large108" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1000835118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large109" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=839523570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large110" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1024458394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large111" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=196537003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large112" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=432029805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large113" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1893270358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large114" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1732487493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large115" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=749618558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large116" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1901704559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large117" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=620943456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large118" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1220836997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large119" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2032896422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large120" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=507368582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large121" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1773353277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large122" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=876816912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large123" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1956453682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large124" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1177549228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large125" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=748775134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large126" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1675494779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 20)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large127" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1177117456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large128" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=686760925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large129" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2132055842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large130" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=683618927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large131" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1501144512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large132" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=286314287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large133" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1166530372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large134" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=202441400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large135" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1026180041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large136" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1458981737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large137" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1546051242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large138" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2134205758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large139" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1195210907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large140" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1720287625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large141" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1980058172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large142" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=387507692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large143" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=125354379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large144" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2102354529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large145" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=240753745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large146" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=37635459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large147" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1738225469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 24)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large148" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=779924898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large149" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1678131005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large150" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=794993300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large151" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2003011909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large152" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=231273652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large153" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=205244577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large154" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1404387266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large155" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1043055767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large156" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1275743650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large157" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1803102866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large158" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=708649368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large159" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=481926930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large160" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2101438086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large161" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=31701542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large162" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1896727682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large163" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=566082847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large164" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1292120998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large165" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=925712073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large166" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1886606215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large167" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1452055087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large168" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1749791105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 28)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large169" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=618244940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large170" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1929165488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large171" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1070836713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large172" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1986454646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large173" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=726916664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large174" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=716743890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large175" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2136222575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large176" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1521003841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large177" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1902246528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large178" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=532802373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large179" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=446114613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large180" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2076250133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large181" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1694062941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large182" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=477970889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large183" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1003116753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large184" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1799799545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large185" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1006986255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large186" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=111192751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large187" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=796917084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large188" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1477616933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large189" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1047521230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 31.999998)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large190" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=818913075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large191" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=735493821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large192" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=507887183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large193" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1822437777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large194" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2128686224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large195" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1570971318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large196" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=739738461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large197" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=417595616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large198" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1127096620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large199" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=81532586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large200" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1178568173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large201" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1517464081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large202" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=38831088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large203" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=15673123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large204" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1337243402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large205" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1769615016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large206" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=452428566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large207" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=355224687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large208" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=135811934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large209" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1417398773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large210" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1387668585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large211" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1872696161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large212" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1640633632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large213" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=758249657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large214" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=612933688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large215" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=734143270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large216" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=375079977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large217" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2124228697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large218" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1631093678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large219" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2126501212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large220" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1531404098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large221" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1366544732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large222" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1910647672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large223" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1756861707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large224" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=464089635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large225" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1771396698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large226" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2141278351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large227" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=770793882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large228" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1247127814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large229" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=888631269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large230" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=167592708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large231" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=952090401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large232" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1438637726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large233" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=270190971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large234" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1551176780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large235" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2062162708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large236" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1310385156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large237" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1050029194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large238" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1777399585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large239" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=835973790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large240" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1817683423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large241" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=669052367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large242" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=336275512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large243" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1103926981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large244" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1015633457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large245" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=612976958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large246" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=720918884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large247" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=787897395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large248" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2088621987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large249" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1246004807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large250" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=40150494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large251" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1148242442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large252" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=587026846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, 44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large253" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=425087755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large254" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2034399071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large255" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1906557377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large256" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=419143419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large257" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2720813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large258" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=169059713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large259" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1300728596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large260" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=645388334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large261" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2017856163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large262" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=450645025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large263" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=504358534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large264" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2092170206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large265" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=986233223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large266" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=12238592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large267" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1401984346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large268" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=727368917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large269" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1046788718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large270" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=309063608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large271" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=458212162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large272" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=646767470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large273" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1319469754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -48)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large274" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1946589113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large275" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1377290428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large276" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=177894549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large277" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1137302564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large278" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=385352955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large279" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=573972614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large280" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1573535612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large281" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=75151279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large282" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1320434098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large283" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=353039604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large284" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=141262590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large285" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1727478889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large286" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=697011615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large287" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=983861130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large288" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1779275008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large289" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2058037007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large290" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=406680605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large291" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=778838712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large292" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=220490565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large293" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1809676477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large294" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1663719185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -44)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large295" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1169517787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large296" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=871095626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large297" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=131236252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large298" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=328476782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large299" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1396315415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large300" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1262411697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large301" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=429367904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large302" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1275387453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large303" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2039233102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large304" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=740159795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large305" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1126560337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large306" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1182063667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large307" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1563961251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large308" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2109782784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large309" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1529184724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large310" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=819657890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large311" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=980786780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large312" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1928525921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large313" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=242871630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large314" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1399022240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large315" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=755216038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -40)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large316" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1576558151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large317" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1007211227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large318" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=983692787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large319" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=945342631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large320" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=319806363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large321" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=466227768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large322" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1707920145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large323" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1870034122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large324" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=206355847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large325" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1238368808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large326" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=29332320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large327" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2036101097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large328" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2019223783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large329" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1040002581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large330" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1755150654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large331" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1455346323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large332" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1698559429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large333" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=224569137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large334" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=662588071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large335" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1800690071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large336" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=425723696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -36)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large337" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=430673039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large338" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1209535452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large339" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=259758389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large340" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=436154363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large341" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1263536670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large342" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=894130181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large343" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=929248442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large344" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=318897732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large345" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1764519615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large346" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=620710284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large347" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=799511705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large348" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=66364147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large349" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=681360322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large350" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=140868201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large351" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=386999679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large352" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1761702270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large353" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=317682943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large354" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1270227737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large355" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1913915742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large356" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=890468447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large357" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1222959965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -32)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large358" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=239846551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large359" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1298870331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large360" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1822071855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large361" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=921817542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large362" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1728292112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large363" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1683762894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large364" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1353608172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large365" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=857057620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large366" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=386682956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large367" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=823176271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large368" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1966711843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large369" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=128827477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large370" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=333460794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large371" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1976433719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large372" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=963323510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large373" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1303914503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large374" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=41784864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large375" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2074428562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large376" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1179797299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large377" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1372203757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large378" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=415501094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -28.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large379" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=395442473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large380" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1359830576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large381" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=36089431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large382" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=433939834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large383" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=960759246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large384" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=456062238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large385" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=31561696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large386" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1654358575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large387" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1294177118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large388" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1922371993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large389" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=511867870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large390" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=775276811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large391" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=755943967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large392" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1397969283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large393" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1095798368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large394" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=535663267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large395" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1374110621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large396" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=415628422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large397" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1708211760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large398" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=461478846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large399" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1167675512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -24.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large400" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1098814562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large401" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=821224923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large402" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1497986366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large403" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1341042265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large404" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=983505954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large405" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1383699752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large406" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1465858872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large407" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=327244598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large408" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1631280269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large409" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1533424586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large410" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=375836303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large411" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1122210268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large412" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=476277484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large413" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=829003337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large414" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=869381914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large415" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=588333183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large416" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2052813237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large417" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=592711297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large418" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=638062468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large419" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1958165327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large420" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=87778966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -20.000002)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large421" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1152857945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large422" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1655927937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large423" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=606645705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large424" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=231662427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large425" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=922421372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large426" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=976179443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large427" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1431286273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large428" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1367215855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large429" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=302753008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large430" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1395555803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large431" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=522474274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large432" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=903874532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large433" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=969427703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large434" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1413951517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large435" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=13620671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large436" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=831424690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large437" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1134155074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large438" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=701931020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large439" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=122457900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large440" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=523175530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large441" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=390144414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -16.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large442" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1553026129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large443" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=484103393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large444" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=776057824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large445" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1954541207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large446" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1481023525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large447" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1241678865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large448" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1207501227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large449" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1134592669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large450" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=341452760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large451" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=670191693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large452" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2087826186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large453" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=847627587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large454" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2139480655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large455" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1098837530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large456" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2035114007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large457" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1884458311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large458" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=157823238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large459" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1686330828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large460" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=832038565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large461" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2024792390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large462" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1307093934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -12.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large463" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1070118399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large464" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=789756409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large465" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1335778424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large466" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1476527107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large467" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1273201620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large468" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=553974850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large469" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=580013143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large470" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=100333570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large471" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=235505239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large472" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=233399933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large473" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2136901976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large474" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=683144114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large475" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=688918668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large476" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1903312585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large477" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1345797299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large478" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=276527682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large479" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=482444015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large480" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=979131826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large481" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1078946148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large482" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1722919840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large483" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1122724598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -8.000004)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large484" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1148380025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large485" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=505644861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large486" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1889499036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999905, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large487" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=796709594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large488" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=492513597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large489" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=351981193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large490" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=898259595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large491" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=965897784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large492" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1065941041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large493" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1294547173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.1, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large494" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=453961793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.100002, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large495" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1495086465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.000004, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large496" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1231097473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.000004, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large497" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=490550478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large498" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=549120609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.799999, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large499" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=444829095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large500" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=2016881881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large501" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=117167555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large502" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1897482289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large503" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=1484184433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="floor_tile_large504" type="MeshInstance3D" parent="Floor/floor_stone4" unique_id=996889186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 152.99997, -4.0000043)
+mesh = SubResource("ArrayMesh_vuvna")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1741379556]
+shape = SubResource("BoxShape3D_kry3j")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=702501211]
+material_override = SubResource("StandardMaterial3D_8gbba")
+transparency = 1.0
+metadata/_edit_lock_ = true
+
+[node name="DoorWay" type="CSGBox3D" parent="CSGCombiner3D" unique_id=250070018]
+transform = Transform3D(4.9043174, 0, 0, 0, 5.900217, 0, 0, 0, 1, -3.5429342, 3, -0.7)
+use_collision = true
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/DoorWay" unique_id=493579090]
+transform = Transform3D(0.6, 0, 0, 0, -2.6226846e-08, -1.2, 0, 0.6000003, -5.2453668e-08, 0, -0.42371324, 0)
+operation = 2
+sides = 32
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2086505641]
+transform = Transform3D(49.326218, 0, 0, 0, 7.56, 0, 0, 0, 0.8, 22.9, 1.8848178, -0.59999996)
+use_collision = true
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2064404037]
+transform = Transform3D(38.669155, 0, 0, 0, 7.56, 0, 0, 0, 0.8, -25.11937, 1.885, -0.6)
+use_collision = true
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1372691203]
+transform = Transform3D(97.71841, 0, 0, 0, 7.56, 0, 0, 0, 0.8, 0.5, 1.885, 45.7)
+use_collision = true
+size = Vector3(1, 1.8000001, 1)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=21485053]
+transform = Transform3D(97.71841, 0, 0, 0, 7.56, 0, 0, 0, 0.8, 0.5, 1.885, -45.7)
+use_collision = true
+size = Vector3(1, 1.8000001, 1)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=392173189]
+transform = Transform3D(-4.2714073e-06, 0, -0.8, 0, 7.56, 0, 97.71841, 0, -3.4969112e-08, 44.100002, 1.885, 1)
+use_collision = true
+size = Vector3(1, 1.8000001, 1)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=684531369]
+transform = Transform3D(-4.2714073e-06, 0, -0.8, 0, 7.56, 0, 97.71841, 0, -3.4969112e-08, -44.1, 1.885, 1)
+use_collision = true
+size = Vector3(1, 1.8000001, 1)
+metadata/_edit_lock_ = true
+
+[node name="DickPillar" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=269490475]
+transform = Transform3D(2.3999999, 0, 0, 0, 3.5584671, 0, 0, 0, 2.3999999, -4.445831, 1.3000023, -24.864824)
+use_collision = true
+sides = 32
+metadata/_edit_lock_ = true
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/DickPillar" unique_id=203911660]
+transform = Transform3D(0.99791807, 0, 0, 0, 0.99791807, 0, 0, 0, 0.99791807, 0.0007127846, 1.0089695, 0.0068769455)
+radial_segments = 100
+rings = 32
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="CSGCombiner3D/DickPillar" unique_id=501151580]
+transform = Transform3D(0.6776894, 0, 0, 0, 0.6776894, 0, 0, 0, 0.6776894, 0, -0.37697425, 0)
+ring_sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1564155830]
+transform = Transform3D(0.61723065, 0, 0, 0, 4.6024776, 0, 0, 0, 91.48472, 15.718984, 2.32311, 0)
+metadata/_edit_lock_ = true
+
+[node name="DoorWay2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D" unique_id=816250887]
+transform = Transform3D(0.2566485, 0, 1.6192946, 0, 1.2819654, 0, -0.053580083, 0, 0.00035306875, -0.046678543, -0.072796166, -0.104520135)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1129399000]
+transform = Transform3D(0.1539891, 0.9715774, -8.493794e-08, 0, -3.362191e-08, -1.5383586, -0.032148056, 0.00021184137, -1.8519752e-11, -0.046678543, -0.6159819, -0.104520135)
+operation = 2
+sides = 32
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2140530260]
+transform = Transform3D(0.61723065, 0, 0, 0, 4.6024776, 0, 0, 0, 91.48472, -22.001453, 2.32311, 0)
+metadata/_edit_lock_ = true
+
+[node name="DoorWay2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D8" unique_id=940396975]
+transform = Transform3D(-3.4731673e-07, 0, -1.62014, 0, 1.2819654, 0, 0.053608052, 0, -4.777999e-10, 0.2568245, -0.026748687, -0.24047735)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D8" unique_id=884887407]
+transform = Transform3D(-2.0839008e-07, -0.9720845, 8.498228e-08, 0, -3.362191e-08, -1.5383586, 0.03216483, -2.8668012e-10, 2.506236e-17, 0.2568245, -0.5699344, -0.24047737)
+operation = 2
+sides = 32
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=832222718]
+transform = Transform3D(0.61723065, 0, 0, 0, 4.6024776, 0, 0, 0, 49.790512, -34.23233, 2.2769141, -24.902954)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D" unique_id=957534124]
+transform = Transform3D(0.61723065, 0, 0, 0, 4.6024776, 0, 0, 0, 49.790512, -34.23233, 2.2769141, 24.90617)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=413732243]
+transform = Transform3D(-2.6980011e-08, 0, 91.48472, 0, 4.6024776, 0, -0.6172307, 0, -3.998924e-06, 23.981272, 2.32311, -18.960331)
+metadata/_edit_lock_ = true
+
+[node name="DoorWay2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D9" unique_id=1138492836]
+transform = Transform3D(-3.4731667e-07, 0, -1.6201398, 0, 1.2819655, 0, 0.053608052, 0, -4.7779986e-10, -0.097738266, -0.0484761, -0.4418684)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D/CSGBox3D9" unique_id=258845221]
+transform = Transform3D(-2.0839002e-07, -0.9720845, 8.498229e-08, 0, -3.3621916e-08, -1.5383588, 0.03216483, -2.8668004e-10, 2.5062355e-17, -0.097738266, -0.5916619, -0.4418684)
+operation = 2
+sides = 32
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=595751726]
+transform = Transform3D(-2.6980011e-08, 0, 91.48472, 0, 4.6024776, 0, -0.6172307, 0, -3.998924e-06, 23.981272, 2.32311, -33.644375)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=939691633]
+transform = Transform3D(-2.6980011e-08, 0, 91.48472, 0, 4.6024776, 0, -0.6172307, 0, -3.998924e-06, 23.981272, 2.32311, 22.574389)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=457004719]
+transform = Transform3D(-2.6980011e-08, 0, 12.733933, 0, 4.6024776, 0, -0.6172307, 0, -5.566179e-07, -28.09715, 2.3231063, -24.952803)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1708631567]
+transform = Transform3D(-2.6980011e-08, 0, 12.733933, 0, 4.6024776, 0, -0.6172307, 0, -5.566179e-07, -34.23926, 0.7201972, -14.020924)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D" unique_id=383598364]
+transform = Transform3D(-2.6980011e-08, 0, 12.733933, 0, 4.6024776, 0, -0.6172307, 0, -5.566179e-07, -34.310448, 2.0528407, 12.035999)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1654503928]
+transform = Transform3D(-2.6980011e-08, 0, 12.733933, 0, 4.6024776, 0, -0.6172307, 0, -5.566179e-07, -32.51045, 2.0528407, 29.83462)
+metadata/_edit_lock_ = true
+
+[node name="ProtoController" parent="." unique_id=1150821817 instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.34, -11.4)
+
+[node name="Mesh" parent="ProtoController" index="0" unique_id=515299008]
+visible = false
+
+[node name="Head" parent="ProtoController" index="2" unique_id=1375265857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9999999, 0)
+
+[node name="Camera3D" parent="ProtoController/Head" index="0" unique_id=1500308920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.2000003)
+
+[node name="Skeleton_Mage" parent="ProtoController" unique_id=991948486 instance=ExtResource("5_6bp64")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, 0)
+
+[node name="Chest" parent="." unique_id=1046799444 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, 38.4, 0.2, -15.3)
+
+[node name="Building" type="Node" parent="." unique_id=920825691]
+
+[node name="OuterWall" type="Node" parent="Building" unique_id=1049596586]
+
+[node name="Wall" parent="Building/OuterWall" unique_id=1821897259 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.199999, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall/wall2" parent_id_path=PackedInt32Array(1821897259, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall2" parent="Building/OuterWall" unique_id=159440543 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4999995, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall2/wall2" parent_id_path=PackedInt32Array(159440543, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall2" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall3" parent="Building/OuterWall" unique_id=1407456261 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.100002, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall3/wall2" parent_id_path=PackedInt32Array(1407456261, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall3" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall4" parent="Building/OuterWall" unique_id=1164183807 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.800002, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall4/wall2" parent_id_path=PackedInt32Array(1164183807, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall4" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall5" parent="Building/OuterWall" unique_id=1102597375 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.600002, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall5/wall2" parent_id_path=PackedInt32Array(1102597375, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall5" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall6" parent="Building/OuterWall" unique_id=1712987477 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.300001, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall6/wall2" parent_id_path=PackedInt32Array(1712987477, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall6" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall7" parent="Building/OuterWall" unique_id=799582951 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.599998, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall7/wall2" parent_id_path=PackedInt32Array(799582951, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall7" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall8" parent="Building/OuterWall" unique_id=597496298 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.9, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall8/wall2" parent_id_path=PackedInt32Array(597496298, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall8" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall9" parent="Building/OuterWall" unique_id=465352059 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.300003, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall9/wall2" parent_id_path=PackedInt32Array(465352059, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall9" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall10" parent="Building/OuterWall" unique_id=961405992 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, -0.099999905, 44.300003)
+
+[node name="wall" parent="Building/OuterWall/Wall10/wall2" parent_id_path=PackedInt32Array(961405992, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall10" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall11" parent="Building/OuterWall" unique_id=1342048460 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.7999935, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall11/wall2" parent_id_path=PackedInt32Array(1342048460, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall11" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall12" parent="Building/OuterWall" unique_id=1932981027 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0999966, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall12/wall2" parent_id_path=PackedInt32Array(1932981027, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall12" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall13" parent="Building/OuterWall" unique_id=1426489616 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5000057, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall13/wall2" parent_id_path=PackedInt32Array(1426489616, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall13" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall14" parent="Building/OuterWall" unique_id=1481847444 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2000065, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall14/wall2" parent_id_path=PackedInt32Array(1481847444, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall14" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall15" parent="Building/OuterWall" unique_id=1561569521 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000006, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall15/wall2" parent_id_path=PackedInt32Array(1561569521, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall15" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall16" parent="Building/OuterWall" unique_id=1700400586 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.700006, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall16/wall2" parent_id_path=PackedInt32Array(1700400586, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall16" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall17" parent="Building/OuterWall" unique_id=615826050 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.199995, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall17/wall2" parent_id_path=PackedInt32Array(615826050, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall17" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall18" parent="Building/OuterWall" unique_id=1097029937 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.499998, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall18/wall2" parent_id_path=PackedInt32Array(1097029937, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall18" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall19" parent="Building/OuterWall" unique_id=1852771254 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.9, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall19/wall2" parent_id_path=PackedInt32Array(1852771254, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall19" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall20" parent="Building/OuterWall" unique_id=1023059529 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.4, -0.099999905, -45)
+
+[node name="wall" parent="Building/OuterWall/Wall20/wall2" parent_id_path=PackedInt32Array(1023059529, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall20" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall21" parent="Building/OuterWall" unique_id=967728189 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, -13.399992)
+
+[node name="wall" parent="Building/OuterWall/Wall21/wall2" parent_id_path=PackedInt32Array(967728189, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall21" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall22" parent="Building/OuterWall" unique_id=1522936414 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, -4.6999946)
+
+[node name="wall" parent="Building/OuterWall/Wall22/wall2" parent_id_path=PackedInt32Array(1522936414, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall22" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall23" parent="Building/OuterWall" unique_id=1269963150 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, 3.9000077)
+
+[node name="wall" parent="Building/OuterWall/Wall23/wall2" parent_id_path=PackedInt32Array(1269963150, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall23" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall24" parent="Building/OuterWall" unique_id=32498716 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, 12.600008)
+
+[node name="wall" parent="Building/OuterWall/Wall24/wall2" parent_id_path=PackedInt32Array(32498716, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall24" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall25" parent="Building/OuterWall" unique_id=335375554 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, 21.400007)
+
+[node name="wall" parent="Building/OuterWall/Wall25/wall2" parent_id_path=PackedInt32Array(335375554, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall25" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall26" parent="Building/OuterWall" unique_id=1419389303 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, 30.100008)
+
+[node name="wall" parent="Building/OuterWall/Wall26/wall2" parent_id_path=PackedInt32Array(1419389303, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall26" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall27" parent="Building/OuterWall" unique_id=1329252471 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, -30.799994)
+
+[node name="wall" parent="Building/OuterWall/Wall27/wall2" parent_id_path=PackedInt32Array(1329252471, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall27" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall28" parent="Building/OuterWall" unique_id=1812909314 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, -22.099997)
+
+[node name="wall" parent="Building/OuterWall/Wall28/wall2" parent_id_path=PackedInt32Array(1812909314, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall28" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall29" parent="Building/OuterWall" unique_id=1317308679 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, -39.499996)
+
+[node name="wall" parent="Building/OuterWall/Wall29/wall2" parent_id_path=PackedInt32Array(1317308679, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall29" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall30" parent="Building/OuterWall" unique_id=1975194789 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -43.399998, -0.099999905, 38.800007)
+
+[node name="wall" parent="Building/OuterWall/Wall30/wall2" parent_id_path=PackedInt32Array(1975194789, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall30" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall31" parent="Building/OuterWall" unique_id=533947383 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, -13.399992)
+
+[node name="wall" parent="Building/OuterWall/Wall31/wall2" parent_id_path=PackedInt32Array(533947383, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall31" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall32" parent="Building/OuterWall" unique_id=1532688032 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, -4.6999946)
+
+[node name="wall" parent="Building/OuterWall/Wall32/wall2" parent_id_path=PackedInt32Array(1532688032, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall32" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall33" parent="Building/OuterWall" unique_id=1634998063 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, 3.9000077)
+
+[node name="wall" parent="Building/OuterWall/Wall33/wall2" parent_id_path=PackedInt32Array(1634998063, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall33" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall34" parent="Building/OuterWall" unique_id=992256980 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, 12.600008)
+
+[node name="wall" parent="Building/OuterWall/Wall34/wall2" parent_id_path=PackedInt32Array(992256980, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall34" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall35" parent="Building/OuterWall" unique_id=197089339 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, 21.400007)
+
+[node name="wall" parent="Building/OuterWall/Wall35/wall2" parent_id_path=PackedInt32Array(197089339, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall35" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall36" parent="Building/OuterWall" unique_id=2099331820 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, 30.100008)
+
+[node name="wall" parent="Building/OuterWall/Wall36/wall2" parent_id_path=PackedInt32Array(2099331820, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall36" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall37" parent="Building/OuterWall" unique_id=1426186231 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, -30.799994)
+
+[node name="wall" parent="Building/OuterWall/Wall37/wall2" parent_id_path=PackedInt32Array(1426186231, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall37" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall38" parent="Building/OuterWall" unique_id=1359243847 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, -22.099997)
+
+[node name="wall" parent="Building/OuterWall/Wall38/wall2" parent_id_path=PackedInt32Array(1359243847, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall38" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall39" parent="Building/OuterWall" unique_id=1760068684 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, -39.499996)
+
+[node name="wall" parent="Building/OuterWall/Wall39/wall2" parent_id_path=PackedInt32Array(1760068684, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall39" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="Wall40" parent="Building/OuterWall" unique_id=1067991767 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 42.7, -0.099999905, 38.800007)
+
+[node name="wall" parent="Building/OuterWall/Wall40/wall2" parent_id_path=PackedInt32Array(1067991767, 1305123034) index="0" unique_id=1704291481]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Building/OuterWall/Wall40" index="1" unique_id=140428181]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+
+[editable path="Floor/floor_stone4"]
+[editable path="ProtoController"]
+[editable path="ProtoController/Skeleton_Mage"]
+[editable path="ProtoController/Skeleton_Mage/skeleton_mage"]
+[editable path="Building/OuterWall/Wall"]
+[editable path="Building/OuterWall/Wall/wall2"]
+[editable path="Building/OuterWall/Wall2"]
+[editable path="Building/OuterWall/Wall2/wall2"]
+[editable path="Building/OuterWall/Wall3"]
+[editable path="Building/OuterWall/Wall3/wall2"]
+[editable path="Building/OuterWall/Wall4"]
+[editable path="Building/OuterWall/Wall4/wall2"]
+[editable path="Building/OuterWall/Wall5"]
+[editable path="Building/OuterWall/Wall5/wall2"]
+[editable path="Building/OuterWall/Wall6"]
+[editable path="Building/OuterWall/Wall6/wall2"]
+[editable path="Building/OuterWall/Wall7"]
+[editable path="Building/OuterWall/Wall7/wall2"]
+[editable path="Building/OuterWall/Wall8"]
+[editable path="Building/OuterWall/Wall8/wall2"]
+[editable path="Building/OuterWall/Wall9"]
+[editable path="Building/OuterWall/Wall9/wall2"]
+[editable path="Building/OuterWall/Wall10"]
+[editable path="Building/OuterWall/Wall10/wall2"]
+[editable path="Building/OuterWall/Wall11"]
+[editable path="Building/OuterWall/Wall11/wall2"]
+[editable path="Building/OuterWall/Wall12"]
+[editable path="Building/OuterWall/Wall12/wall2"]
+[editable path="Building/OuterWall/Wall13"]
+[editable path="Building/OuterWall/Wall13/wall2"]
+[editable path="Building/OuterWall/Wall14"]
+[editable path="Building/OuterWall/Wall14/wall2"]
+[editable path="Building/OuterWall/Wall15"]
+[editable path="Building/OuterWall/Wall15/wall2"]
+[editable path="Building/OuterWall/Wall16"]
+[editable path="Building/OuterWall/Wall16/wall2"]
+[editable path="Building/OuterWall/Wall17"]
+[editable path="Building/OuterWall/Wall17/wall2"]
+[editable path="Building/OuterWall/Wall18"]
+[editable path="Building/OuterWall/Wall18/wall2"]
+[editable path="Building/OuterWall/Wall19"]
+[editable path="Building/OuterWall/Wall19/wall2"]
+[editable path="Building/OuterWall/Wall20"]
+[editable path="Building/OuterWall/Wall20/wall2"]
+[editable path="Building/OuterWall/Wall21"]
+[editable path="Building/OuterWall/Wall21/wall2"]
+[editable path="Building/OuterWall/Wall22"]
+[editable path="Building/OuterWall/Wall22/wall2"]
+[editable path="Building/OuterWall/Wall23"]
+[editable path="Building/OuterWall/Wall23/wall2"]
+[editable path="Building/OuterWall/Wall24"]
+[editable path="Building/OuterWall/Wall24/wall2"]
+[editable path="Building/OuterWall/Wall25"]
+[editable path="Building/OuterWall/Wall25/wall2"]
+[editable path="Building/OuterWall/Wall26"]
+[editable path="Building/OuterWall/Wall26/wall2"]
+[editable path="Building/OuterWall/Wall27"]
+[editable path="Building/OuterWall/Wall27/wall2"]
+[editable path="Building/OuterWall/Wall28"]
+[editable path="Building/OuterWall/Wall28/wall2"]
+[editable path="Building/OuterWall/Wall29"]
+[editable path="Building/OuterWall/Wall29/wall2"]
+[editable path="Building/OuterWall/Wall30"]
+[editable path="Building/OuterWall/Wall30/wall2"]
+[editable path="Building/OuterWall/Wall31"]
+[editable path="Building/OuterWall/Wall31/wall2"]
+[editable path="Building/OuterWall/Wall32"]
+[editable path="Building/OuterWall/Wall32/wall2"]
+[editable path="Building/OuterWall/Wall33"]
+[editable path="Building/OuterWall/Wall33/wall2"]
+[editable path="Building/OuterWall/Wall34"]
+[editable path="Building/OuterWall/Wall34/wall2"]
+[editable path="Building/OuterWall/Wall35"]
+[editable path="Building/OuterWall/Wall35/wall2"]
+[editable path="Building/OuterWall/Wall36"]
+[editable path="Building/OuterWall/Wall36/wall2"]
+[editable path="Building/OuterWall/Wall37"]
+[editable path="Building/OuterWall/Wall37/wall2"]
+[editable path="Building/OuterWall/Wall38"]
+[editable path="Building/OuterWall/Wall38/wall2"]
+[editable path="Building/OuterWall/Wall39"]
+[editable path="Building/OuterWall/Wall39/wall2"]
+[editable path="Building/OuterWall/Wall40"]
+[editable path="Building/OuterWall/Wall40/wall2"]
